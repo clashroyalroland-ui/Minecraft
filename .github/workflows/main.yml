@@ -1,4 +1,4 @@
-name: Build plugins
+name: Build Lootboxes
 
 on:
   push:
@@ -7,13 +7,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        folder: [Kingdoms, Lootboxes]
     defaults:
       run:
-        working-directory: ${{ matrix.folder }}
+        working-directory: Lootboxes
     steps:
       - uses: actions/checkout@v4
 
@@ -30,5 +26,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.folder }}-jar
-          path: ${{ matrix.folder }}/build/libs/*.jar
+          name: Lootboxes-jar
+          path: Lootboxes/build/libs/*.jar
